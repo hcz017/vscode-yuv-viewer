@@ -96,7 +96,6 @@ function makeSide(ui: typeof leftUi, label: string): SideRuntime {
     void applySide(runtime);
   };
 
-  ui.controls.applyBtn.addEventListener('click', apply);
   ui.controls.format.addEventListener('change', apply);
   ui.controls.matrix.addEventListener('change', apply);
 

@@ -14,7 +14,6 @@ export interface PaneControls {
   syncZoomLabel: HTMLLabelElement;
   warn: HTMLElement;
   suggestions: HTMLElement;
-  applyBtn: HTMLButtonElement;
   fitBtn: HTMLButtonElement;
   pctBtn: HTMLButtonElement;
 }
@@ -75,8 +74,6 @@ export function createPane(side: 'left' | 'right'): {
   const syncZoomLabel = labelWrap('Sync zoom', syncZoom);
   syncZoomLabel.style.display = 'none';
 
-  const applyBtn = document.createElement('button');
-  applyBtn.textContent = 'Apply';
   const fitBtn = document.createElement('button');
   fitBtn.className = 'secondary';
   fitBtn.textContent = 'Fit';
@@ -92,7 +89,6 @@ export function createPane(side: 'left' | 'right'): {
     labelWrap('strideH', strideH),
     labelWrap('Matrix', matrix),
     syncZoomLabel,
-    applyBtn,
     fitBtn,
     pctBtn
   );
@@ -127,7 +123,6 @@ export function createPane(side: 'left' | 'right'): {
     syncZoomLabel,
     warn,
     suggestions,
-    applyBtn,
     fitBtn,
     pctBtn,
   };
