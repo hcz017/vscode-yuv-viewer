@@ -11,6 +11,7 @@ export interface PaneControls {
   strideH: HTMLInputElement;
   matrix: HTMLSelectElement;
   syncZoom: HTMLInputElement;
+  syncZoomLabel: HTMLLabelElement;
   warn: HTMLElement;
   suggestions: HTMLElement;
   applyBtn: HTMLButtonElement;
@@ -18,20 +19,12 @@ export interface PaneControls {
   pctBtn: HTMLButtonElement;
 }
 
-export function createToolbar(
-  container: HTMLElement,
-  onCompare: () => void
-): {
+export function createToolbar(container: HTMLElement): {
   globalBar: HTMLElement;
-  compareBtn: HTMLButtonElement;
   holdAbBtn: HTMLButtonElement;
 } {
   const globalBar = el('div', 'toolbar');
-  const title = el('span', '');
-  title.textContent = 'YUV Viewer';
-  const compareBtn = document.createElement('button');
-  compareBtn.textContent = 'Compare With...';
-  compareBtn.addEventListener('click', onCompare);
+  globalBar.style.display = 'none';
 
   const holdAbBtn = document.createElement('button');
   holdAbBtn.className = 'secondary';
@@ -41,9 +34,9 @@ export function createToolbar(
   holdAbBtn.disabled = true;
 
   const grow = el('div', 'grow');
-  globalBar.append(title, grow, holdAbBtn, compareBtn);
+  globalBar.append(grow, holdAbBtn);
   container.appendChild(globalBar);
-  return { globalBar, compareBtn, holdAbBtn };
+  return { globalBar, holdAbBtn };
 }
 
 export function createPane(side: 'left' | 'right'): {
@@ -79,6 +72,8 @@ export function createPane(side: 'left' | 'right'): {
   syncZoom.type = 'checkbox';
   syncZoom.checked = true;
   syncZoom.id = `sync-${side}`;
+  const syncZoomLabel = labelWrap('Sync zoom', syncZoom);
+  syncZoomLabel.style.display = 'none';
 
   const applyBtn = document.createElement('button');
   applyBtn.textContent = 'Apply';
@@ -96,7 +91,7 @@ export function createPane(side: 'left' | 'right'): {
     labelWrap('stride', strideY),
     labelWrap('strideH', strideH),
     labelWrap('Matrix', matrix),
-    labelWrap('Sync zoom', syncZoom),
+    syncZoomLabel,
     applyBtn,
     fitBtn,
     pctBtn
@@ -115,7 +110,9 @@ export function createPane(side: 'left' | 'right'): {
   const probe = el('div', 'probe');
   probe.textContent = 'Move cursor to inspect pixels';
 
-  pane.append(fileLabel, controlsRoot, warn, suggestions, canvasWrap, probe);
+  // fileLabel kept for API/state but not shown in the UI
+  fileLabel.style.display = 'none';
+  pane.append(controlsRoot, warn, suggestions, canvasWrap, probe);
 
   const controls: PaneControls = {
     root: controlsRoot,
@@ -127,6 +124,7 @@ export function createPane(side: 'left' | 'right'): {
     strideH,
     matrix,
     syncZoom,
+    syncZoomLabel,
     warn,
     suggestions,
     applyBtn,
@@ -165,12 +163,11 @@ export function readParamsFromControls(c: PaneControls): FrameParams {
 export function writeParamsToControls(
   c: PaneControls,
   params: FrameParams,
-  fileName: string,
+  _fileName: string,
   warnings: string[],
   suggestionList: SizeSuggestionMsg[] = [],
   onPickSuggestion?: (s: SizeSuggestionMsg) => void
 ): void {
-  c.fileLabel.textContent = fileName;
   c.format.value = params.format;
   c.width.value = String(params.width || '');
   c.height.value = String(params.height || '');

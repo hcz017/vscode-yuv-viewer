@@ -161,7 +161,7 @@ export class YuvEditorProvider implements vscode.CustomReadonlyEditorProvider<Yu
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="${csp}" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YUV Viewer</title>
+  <title></title>
   <style>
     :root {
       color-scheme: light dark;
@@ -256,7 +256,7 @@ export class YuvEditorProvider implements vscode.CustomReadonlyEditorProvider<Yu
   </style>
 </head>
 <body>
-  <div id="boot">Loading YUV Viewer…</div>
+  <div id="boot">Loading…</div>
   <div id="app" data-worker-uri="${workerUri}" style="display:none"></div>
   <script nonce="${nonce}" src="${scriptUri}"></script>
 </body>

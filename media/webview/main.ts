@@ -32,7 +32,7 @@ if (boot) {
   boot.remove();
 }
 
-const { holdAbBtn } = createToolbar(app, () => vscode.postMessage({ type: 'requestCompare' }));
+const { globalBar, holdAbBtn } = createToolbar(app);
 
 const stages = document.createElement('div');
 stages.className = 'stages';
@@ -124,10 +124,20 @@ function makeSide(ui: typeof leftUi, label: string): SideRuntime {
 const left = makeSide(leftUi, 'L');
 const right = makeSide(rightUi, 'R');
 
-function updateHoldAbEnabled(): void {
-  const ready = !!left.frame && !!right.frame && !rightUi.pane.classList.contains('hidden');
+function isCompareMode(): boolean {
+  return !rightUi.pane.classList.contains('hidden');
+}
+
+function updateCompareChrome(): void {
+  const comparing = isCompareMode();
+  const syncDisplay = comparing ? '' : 'none';
+  left.controls.syncZoomLabel.style.display = syncDisplay;
+  right.controls.syncZoomLabel.style.display = syncDisplay;
+
+  const ready = !!left.frame && !!right.frame && comparing;
   holdAbBtn.style.display = ready ? '' : 'none';
   holdAbBtn.disabled = !ready;
+  globalBar.style.display = ready ? '' : 'none';
   if (!ready && holdAbActive) {
     endHoldAb();
   }
@@ -158,8 +168,6 @@ function beginHoldAb(): void {
   savedLeftView = { ...left.viewport.state };
   paintFrame(left, right.frame, true);
   left.viewport.setState({ ...right.viewport.state }, true);
-  left.controls.fileLabel.dataset.prevText = left.controls.fileLabel.textContent ?? '';
-  left.controls.fileLabel.textContent = `${left.controls.fileLabel.dataset.prevText}  ⟵  showing RIGHT`;
 }
 
 function endHoldAb(): void {
@@ -174,10 +182,6 @@ function endHoldAb(): void {
   if (savedLeftView) {
     left.viewport.setState(savedLeftView, true);
     savedLeftView = undefined;
-  }
-  if (left.controls.fileLabel.dataset.prevText) {
-    left.controls.fileLabel.textContent = left.controls.fileLabel.dataset.prevText;
-    delete left.controls.fileLabel.dataset.prevText;
   }
 }
 
@@ -273,7 +277,7 @@ async function renderSide(runtime: SideRuntime): Promise<void> {
   const frame = new ImageData(rgba as Uint8ClampedArray<ArrayBuffer>, width, height);
   runtime.frame = frame;
   paintFrame(runtime, frame, false);
-  updateHoldAbEnabled();
+  updateCompareChrome();
 }
 
 function toArrayBuffer(data: ArrayBuffer | Uint8Array): ArrayBuffer {
@@ -314,7 +318,7 @@ async function handleLoad(msg: Extract<HostToWebviewMessage, { type: 'load' }>):
   } else {
     setWarn(runtime.controls, runtime.controls.warn.textContent || 'Enter width/height and press Enter.');
   }
-  updateHoldAbEnabled();
+  updateCompareChrome();
 }
 
 window.addEventListener('message', (event: MessageEvent<HostToWebviewMessage>) => {
@@ -332,6 +336,7 @@ window.addEventListener('message', (event: MessageEvent<HostToWebviewMessage>) =
     if (msg.side === 'right') {
       rightUi.pane.classList.remove('hidden');
     }
+    updateCompareChrome();
   }
 });
 

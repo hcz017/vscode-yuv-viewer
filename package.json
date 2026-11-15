@@ -44,7 +44,7 @@
       }
     ],
     "menus": {
-      "editor/title": [
+      "editor/context": [
         {
           "command": "yuvViewer.compareWith",
           "when": "activeCustomEditorId == yuvViewer.editor",
