@@ -1,0 +1,81 @@
+{
+  "name": "yuv-viewer",
+  "displayName": "YUV Viewer",
+  "description": "View YUV images (NV12/NV21/YV12/I420/P010) with stride, color matrix, and side-by-side compare.",
+  "version": "0.1.0",
+  "publisher": "yuv-viewer",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCustomEditor:yuvViewer.editor",
+    "onCommand:yuvViewer.open",
+    "onCommand:yuvViewer.compareWith"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "yuvViewer.editor",
+        "displayName": "YUV Viewer",
+        "selector": [
+          { "filenamePattern": "*.yuv" },
+          { "filenamePattern": "*.nv12" },
+          { "filenamePattern": "*.nv21" },
+          { "filenamePattern": "*.yv12" },
+          { "filenamePattern": "*.i420" },
+          { "filenamePattern": "*.p010" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "yuvViewer.open",
+        "title": "YUV: Open File"
+      },
+      {
+        "command": "yuvViewer.compareWith",
+        "title": "YUV: Compare With..."
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "yuvViewer.compareWith",
+          "when": "activeCustomEditorId == yuvViewer.editor",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "YUV Viewer",
+      "properties": {
+        "yuvViewer.maxFileSizeMB": {
+          "type": "number",
+          "default": 256,
+          "minimum": 1,
+          "description": "Maximum YUV file size to load (MB)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.4.0",
+    "vitest": "^3.0.0"
+  }
+}
