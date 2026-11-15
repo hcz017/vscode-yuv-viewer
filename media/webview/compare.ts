@@ -75,6 +75,6 @@ export function syncViewports(source: ViewportController, targets: ViewportContr
       continue;
     }
     const applyZoom = source.syncZoom && t.syncZoom;
-    t.setState(state, applyZoom);
+    t.setState(state, applyZoom, { fitMode: source.fitMode });
   }
 }

@@ -7,9 +7,14 @@ export interface ViewportState {
 export class ViewportController {
   state: ViewportState = { scale: 1, offsetX: 0, offsetY: 0 };
   syncZoom = true;
+  /** When true, re-fit automatically if the wrap size changes. */
+  fitMode = true;
   private dragging = false;
   private lastX = 0;
   private lastY = 0;
+  private imgW = 0;
+  private imgH = 0;
+  private readonly resizeObserver: ResizeObserver;
 
   constructor(
     private readonly wrap: HTMLElement,
@@ -23,6 +28,13 @@ export class ViewportController {
     wrap.addEventListener('pointerup', this.onPointerUp);
     wrap.addEventListener('pointerleave', this.onPointerUp);
     wrap.addEventListener('dblclick', () => this.fit());
+
+    this.resizeObserver = new ResizeObserver(() => {
+      if (this.fitMode) {
+        this.fit();
+      }
+    });
+    this.resizeObserver.observe(wrap);
   }
 
   setImageSize(imgW: number, imgH: number, options?: { preserveView?: boolean }): void {
@@ -37,9 +49,6 @@ export class ViewportController {
     }
   }
 
-  private imgW = 0;
-  private imgH = 0;
-
   applyTransform(): void {
     const { scale, offsetX, offsetY } = this.state;
     this.canvas.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
@@ -50,6 +59,10 @@ export class ViewportController {
       return;
     }
     const rect = this.wrap.getBoundingClientRect();
+    if (rect.width < 1 || rect.height < 1) {
+      return;
+    }
+    this.fitMode = true;
     const sx = rect.width / this.imgW;
     const sy = rect.height / this.imgH;
     this.state.scale = Math.max(0.01, Math.min(sx, sy));
@@ -60,6 +73,7 @@ export class ViewportController {
   }
 
   reset100(): void {
+    this.fitMode = false;
     this.state.scale = 1;
     this.state.offsetX = 0;
     this.state.offsetY = 0;
@@ -67,12 +81,15 @@ export class ViewportController {
     this.onChange();
   }
 
-  setState(state: ViewportState, applyZoom: boolean): void {
+  setState(state: ViewportState, applyZoom: boolean, options?: { fitMode?: boolean }): void {
     if (applyZoom) {
       this.state.scale = state.scale;
     }
     this.state.offsetX = state.offsetX;
     this.state.offsetY = state.offsetY;
+    if (options?.fitMode !== undefined) {
+      this.fitMode = options.fitMode;
+    }
     this.applyTransform();
   }
 
@@ -90,6 +107,7 @@ export class ViewportController {
 
   private onWheel = (e: WheelEvent): void => {
     e.preventDefault();
+    this.fitMode = false;
     const rect = this.wrap.getBoundingClientRect();
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
@@ -123,6 +141,9 @@ export class ViewportController {
     const dy = e.clientY - this.lastY;
     this.lastX = e.clientX;
     this.lastY = e.clientY;
+    if (dx !== 0 || dy !== 0) {
+      this.fitMode = false;
+    }
     this.state.offsetX += dx;
     this.state.offsetY += dy;
     this.applyTransform();
