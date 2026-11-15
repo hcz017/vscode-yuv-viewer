@@ -13,3 +13,6 @@ vitest.config.ts
 **/.DS_Store
 *.md
 !README.md
+format_test/**
+scripts/**
+samples/**

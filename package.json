@@ -66,6 +66,7 @@
   "scripts": {
     "vscode:prepublish": "npm run build",
     "build": "node esbuild.config.mjs",
+    "package": "vsce package --allow-missing-repository --baseContentUrl https://example.invalid/yuv-viewer --baseImagesUrl https://example.invalid/yuv-viewer",
     "watch": "node esbuild.config.mjs --watch",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -74,6 +75,7 @@
   "devDependencies": {
     "@types/node": "^20.11.0",
     "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.6.0",
     "esbuild": "^0.25.0",
     "typescript": "^5.4.0",
     "vitest": "^3.0.0"
