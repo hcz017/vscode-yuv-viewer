@@ -3,6 +3,7 @@
   "displayName": "YUV Viewer",
   "description": "View YUV images (NV12/NV21/YV12/I420/P010) with stride, color matrix, and side-by-side compare.",
   "version": "0.1.0",
+  "license": "MIT",
   "publisher": "yuv-viewer",
   "engines": {
     "vscode": "^1.85.0"
