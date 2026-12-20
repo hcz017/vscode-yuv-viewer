@@ -69,8 +69,6 @@ export class YuvEditorProvider implements vscode.CustomReadonlyEditorProvider<Yu
     webviewPanel.webview.onDidReceiveMessage((msg: WebviewToHostMessage) => {
       if (msg.type === 'ready') {
         tryLoad();
-      } else if (msg.type === 'requestCompare') {
-        void vscode.commands.executeCommand('yuvViewer.compareWith');
       }
     });
 

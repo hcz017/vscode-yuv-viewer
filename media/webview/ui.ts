@@ -17,7 +17,6 @@ export interface PaneControls {
   suggestions: HTMLElement;
   fitBtn: HTMLButtonElement;
   pctBtn: HTMLButtonElement;
-  compareBtn: HTMLButtonElement;
 }
 
 export function createToolbar(container: HTMLElement): {
@@ -83,13 +82,6 @@ export function createPane(side: 'left' | 'right'): {
   pctBtn.className = 'secondary';
   pctBtn.textContent = '100%';
 
-  const compareBtn = document.createElement('button');
-  compareBtn.className = 'secondary';
-  compareBtn.textContent = 'Compare';
-  compareBtn.title = 'Compare with another YUV file';
-  compareBtn.style.display = side === 'left' ? '' : 'none';
-  compareBtn.disabled = true;
-
   controlsRoot.append(
     labelWrap('Fmt', format),
     labelWrap('W', width),
@@ -99,8 +91,7 @@ export function createPane(side: 'left' | 'right'): {
     labelWrap('Matrix', matrix),
     syncZoomLabel,
     fitBtn,
-    pctBtn,
-    compareBtn
+    pctBtn
   );
 
   const warn = el('div', 'warn');
@@ -135,7 +126,6 @@ export function createPane(side: 'left' | 'right'): {
     suggestions,
     fitBtn,
     pctBtn,
-    compareBtn,
   };
 
   return { pane, controls, canvasWrap, canvas, probe };

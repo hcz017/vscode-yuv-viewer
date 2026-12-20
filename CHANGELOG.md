@@ -9,12 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Compare entry in the editor title bar and a **Compare** button in the left pane toolbar.
 - **YUV: Compare Selected Files**: select two YUV files in the Explorer, right-click, and open them directly in compare mode.
 - Simplified Chinese UI strings (`package.nls.zh-cn.json`) and a Chinese README.
 
 ### Changed
 
+- Compare is started from the Explorer context menu or the Command Palette; the editor title-bar icon and the toolbar button were removed to keep the viewer chrome minimal.
 - Validation warnings now appear as an overlay on the canvas and dismiss themselves, so they no longer shift the layout.
 - Extension metadata: real `publisher`, `repository`, `bugs`, `homepage`, `keywords`, and Marketplace packaging without placeholder URLs.
 

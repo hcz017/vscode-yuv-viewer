@@ -62,11 +62,7 @@
       },
       {
         "command": "yuvViewer.compareWith",
-        "title": "%command.compareWith%",
-        "icon": {
-          "light": "resources/compare-light.svg",
-          "dark": "resources/compare-dark.svg"
-        }
+        "title": "%command.compareWith%"
       },
       {
         "command": "yuvViewer.compareFiles",
@@ -78,13 +74,6 @@
         {
           "command": "yuvViewer.compareFiles",
           "when": "!explorerResourceIsFolder && resourceExtname =~ /\\.(yuv|nv12|nv21|yv12|i420|p010|YUV|NV12|NV21|YV12|I420|P010)$/",
-          "group": "navigation"
-        }
-      ],
-      "editor/title": [
-        {
-          "command": "yuvViewer.compareWith",
-          "when": "activeCustomEditorId == yuvViewer.editor",
           "group": "navigation"
         }
       ]

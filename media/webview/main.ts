@@ -117,10 +117,6 @@ function makeSide(ui: typeof leftUi, label: string): SideRuntime {
     viewport.syncZoom = ui.controls.syncZoom.checked;
   });
 
-  ui.controls.compareBtn.addEventListener('click', () => {
-    vscode.postMessage({ type: 'requestCompare' });
-  });
-
   return runtime;
 }
 
@@ -136,9 +132,6 @@ function updateCompareChrome(): void {
   const syncDisplay = comparing ? '' : 'none';
   left.controls.syncZoomLabel.style.display = syncDisplay;
   right.controls.syncZoomLabel.style.display = syncDisplay;
-
-  left.controls.compareBtn.style.display = comparing ? 'none' : '';
-  left.controls.compareBtn.disabled = !left.frame;
 
   const ready = !!left.frame && !!right.frame && comparing;
   holdAbBtn.style.display = ready ? '' : 'none';

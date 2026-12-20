@@ -62,9 +62,7 @@ export type HostToWebviewMessage =
     };
 
 /** Messages: Webview -> Extension Host */
-export type WebviewToHostMessage =
-  | { type: 'ready' }
-  | { type: 'requestCompare' };
+export type WebviewToHostMessage = { type: 'ready' };
 
 export const DEFAULT_MATRIX: ColorMatrix = 'bt601';
 export const DEFAULT_FORMAT: YuvFormat = 'nv12';
