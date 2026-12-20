@@ -8,6 +8,9 @@ updates:
     groups:
       dev-dependencies:
         patterns: ["*"]
+    ignore:
+      # Must match the minimum VS Code version in engines.vscode.
+      - dependency-name: "@types/vscode"
 
   - package-ecosystem: github-actions
     directory: "/"
