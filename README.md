@@ -49,7 +49,7 @@ Build and install the extension from source:
 ```bash
 npm ci
 npm run package
-code --install-extension yuv-viewer-0.1.0.vsix
+code --install-extension yuv-viewer-0.2.0.vsix
 ```
 
 ## Open a file

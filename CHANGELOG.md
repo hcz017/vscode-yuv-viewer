@@ -7,10 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-20
+
 ### Added
 
 - **YUV: Compare Selected Files**: select two YUV files in the Explorer, right-click, and open them directly in compare mode.
 - Simplified Chinese UI strings (`package.nls.zh-cn.json`) and a Chinese README.
+- Screenshots for single-frame viewing, compare mode, Hold A/B, the Explorer menu, and size suggestions.
 
 ### Changed
 
@@ -31,5 +34,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remote SSH support through `vscode.workspace.fs`.
 - `yuvViewer.maxFileSizeMB` setting to reject oversized files.
 
-[Unreleased]: https://github.com/hcz017/vscode-yuv-viewer/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/hcz017/vscode-yuv-viewer/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/hcz017/vscode-yuv-viewer/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/hcz017/vscode-yuv-viewer/releases/tag/v0.1.0

@@ -2,7 +2,7 @@
   "name": "yuv-viewer",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "publisher": "hcz017",
   "icon": "resources/icon.png",
@@ -45,12 +45,24 @@
         "viewType": "yuvViewer.editor",
         "displayName": "%editor.displayName%",
         "selector": [
-          { "filenamePattern": "*.yuv" },
-          { "filenamePattern": "*.nv12" },
-          { "filenamePattern": "*.nv21" },
-          { "filenamePattern": "*.yv12" },
-          { "filenamePattern": "*.i420" },
-          { "filenamePattern": "*.p010" }
+          {
+            "filenamePattern": "*.yuv"
+          },
+          {
+            "filenamePattern": "*.nv12"
+          },
+          {
+            "filenamePattern": "*.nv21"
+          },
+          {
+            "filenamePattern": "*.yv12"
+          },
+          {
+            "filenamePattern": "*.i420"
+          },
+          {
+            "filenamePattern": "*.p010"
+          }
         ],
         "priority": "default"
       }
