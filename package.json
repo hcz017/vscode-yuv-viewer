@@ -1,28 +1,49 @@
 {
   "name": "yuv-viewer",
-  "displayName": "YUV Viewer",
-  "description": "View YUV images (NV12/NV21/YV12/I420/P010) with stride, color matrix, and side-by-side compare.",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
   "version": "0.1.0",
   "license": "MIT",
-  "publisher": "yuv-viewer",
+  "publisher": "hcz017",
   "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hcz017/vscode-yuv-viewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hcz017/vscode-yuv-viewer/issues"
+  },
+  "homepage": "https://github.com/hcz017/vscode-yuv-viewer#readme",
+  "keywords": [
+    "yuv",
+    "nv12",
+    "nv21",
+    "yv12",
+    "i420",
+    "p010",
+    "image viewer",
+    "raw video",
+    "compare"
+  ],
   "engines": {
     "vscode": "^1.85.0"
   },
   "categories": [
+    "Visualization",
     "Other"
   ],
   "activationEvents": [
     "onCustomEditor:yuvViewer.editor",
     "onCommand:yuvViewer.open",
-    "onCommand:yuvViewer.compareWith"
+    "onCommand:yuvViewer.compareWith",
+    "onCommand:yuvViewer.compareFiles"
   ],
   "main": "./dist/extension.js",
   "contributes": {
     "customEditors": [
       {
         "viewType": "yuvViewer.editor",
-        "displayName": "YUV Viewer",
+        "displayName": "%editor.displayName%",
         "selector": [
           { "filenamePattern": "*.yuv" },
           { "filenamePattern": "*.nv12" },
@@ -37,15 +58,30 @@
     "commands": [
       {
         "command": "yuvViewer.open",
-        "title": "YUV: Open File"
+        "title": "%command.open%"
       },
       {
         "command": "yuvViewer.compareWith",
-        "title": "YUV: Compare With..."
+        "title": "%command.compareWith%",
+        "icon": {
+          "light": "resources/compare-light.svg",
+          "dark": "resources/compare-dark.svg"
+        }
+      },
+      {
+        "command": "yuvViewer.compareFiles",
+        "title": "%command.compareFiles%"
       }
     ],
     "menus": {
-      "editor/context": [
+      "explorer/context": [
+        {
+          "command": "yuvViewer.compareFiles",
+          "when": "!explorerResourceIsFolder && resourceExtname =~ /\\.(yuv|nv12|nv21|yv12|i420|p010|YUV|NV12|NV21|YV12|I420|P010)$/",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
         {
           "command": "yuvViewer.compareWith",
           "when": "activeCustomEditorId == yuvViewer.editor",
@@ -54,13 +90,13 @@
       ]
     },
     "configuration": {
-      "title": "YUV Viewer",
+      "title": "%config.title%",
       "properties": {
         "yuvViewer.maxFileSizeMB": {
           "type": "number",
           "default": 256,
           "minimum": 1,
-          "description": "Maximum YUV file size to load (MB)."
+          "description": "%config.maxFileSizeMB.description%"
         }
       }
     }
@@ -68,7 +104,7 @@
   "scripts": {
     "vscode:prepublish": "npm run build",
     "build": "node esbuild.config.mjs",
-    "package": "vsce package --allow-missing-repository --baseContentUrl https://example.invalid/yuv-viewer --baseImagesUrl https://example.invalid/yuv-viewer",
+    "package": "vsce package",
     "watch": "node esbuild.config.mjs --watch",
     "test": "vitest run",
     "test:watch": "vitest",

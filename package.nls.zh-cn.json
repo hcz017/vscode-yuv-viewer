@@ -1,0 +1,10 @@
+{
+  "extension.displayName": "YUV 查看器",
+  "extension.description": "查看 YUV 图像（NV12/NV21/YV12/I420/P010），支持 stride、色彩矩阵与并排对比。",
+  "editor.displayName": "YUV 查看器",
+  "command.open": "YUV: 打开文件",
+  "command.compareWith": "YUV: 与…对比",
+  "command.compareFiles": "YUV: 对比选中的文件",
+  "config.title": "YUV 查看器",
+  "config.maxFileSizeMB.description": "单个 YUV 文件的加载上限（MB）。"
+}

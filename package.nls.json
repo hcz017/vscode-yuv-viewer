@@ -1,0 +1,10 @@
+{
+  "extension.displayName": "YUV Viewer",
+  "extension.description": "View YUV images (NV12/NV21/YV12/I420/P010) with stride, color matrix, and side-by-side compare.",
+  "editor.displayName": "YUV Viewer",
+  "command.open": "YUV: Open File",
+  "command.compareWith": "YUV: Compare With...",
+  "command.compareFiles": "YUV: Compare Selected Files",
+  "config.title": "YUV Viewer",
+  "config.maxFileSizeMB.description": "Maximum YUV file size to load (MB)."
+}
