@@ -1,0 +1,61 @@
+name: Bug report
+description: Report behavior that does not match the documentation
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. For security problems, follow SECURITY.md instead of opening an issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open samples/gray_64x48.nv12
+        2. Set width to 65
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: sample-file
+    attributes:
+      label: Sample file
+      description: File name, format (NV12/NV21/...), size in bytes, and whether width/height appear in the name. Attach a small synthetic file if possible.
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where is the file located?
+      options:
+        - Local workspace
+        - Remote SSH
+        - WSL / Dev Container / Codespaces
+    validations:
+      required: true
+  - type: input
+    id: vscode-version
+    attributes:
+      label: VS Code version
+      placeholder: "1.95.0"
+    validations:
+      required: true
+  - type: input
+    id: extension-version
+    attributes:
+      label: Extension version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Use Help → Toggle Developer Tools → Console for webview errors.
+      render: shell

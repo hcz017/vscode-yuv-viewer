@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.vsix binary
+*.yuv binary
+*.nv12 binary
+*.nv21 binary
+*.yv12 binary
+*.i420 binary
+*.p010 binary
+samples/** binary
+
+package-lock.json linguist-generated=true
+dist/** linguist-generated=true

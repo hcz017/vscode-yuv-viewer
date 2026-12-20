@@ -1,5 +1,6 @@
 .vscode/**
 .vscode-test/**
+.github/**
 src/**
 media/**
 tests/**
@@ -7,12 +8,19 @@ node_modules/**
 **/*.ts
 **/*.map
 .gitignore
+.editorconfig
+.gitattributes
+.nvmrc
 tsconfig.json
 esbuild.config.mjs
 vitest.config.ts
+coverage/**
 **/.DS_Store
 *.md
+docs/**
 !README.md
+!README.zh-CN.md
+!CHANGELOG.md
 format_test/**
 scripts/**
 samples/**
