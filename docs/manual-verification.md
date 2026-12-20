@@ -14,6 +14,8 @@
 
 ## Compare
 
+- [ ] Compare entry available in the editor title bar (icon), the left pane **Compare** button, and the Command Palette
+- [ ] Selecting two YUV files in the Explorer shows **YUV: Compare Selected Files**; it opens both in compare mode (clicked file on the left)
 - [ ] **YUV: Compare With...** loads second image on the right
 - [ ] Pan/zoom syncs by default
 - [ ] Uncheck **Sync zoom** on one side; that side zooms independently; pan still syncs

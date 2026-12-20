@@ -19,6 +19,10 @@ export class YuvEditorProvider implements vscode.CustomReadonlyEditorProvider<Yu
   public static readonly viewType = VIEW_TYPE;
 
   private readonly panels = new Map<string, vscode.WebviewPanel>();
+  /** Panels whose webview finished loading and can accept messages. */
+  private readonly readyPanels = new Set<string>();
+  /** Right-side file waiting for its panel to become ready (compare from Explorer). */
+  private readonly pendingRight = new Map<string, vscode.Uri>();
 
   constructor(private readonly context: vscode.ExtensionContext) {}
 
@@ -39,6 +43,8 @@ export class YuvEditorProvider implements vscode.CustomReadonlyEditorProvider<Yu
     this.panels.set(key, webviewPanel);
     webviewPanel.onDidDispose(() => {
       this.panels.delete(key);
+      this.readyPanels.delete(key);
+      this.pendingRight.delete(key);
     });
 
     webviewPanel.webview.options = {
@@ -53,7 +59,11 @@ export class YuvEditorProvider implements vscode.CustomReadonlyEditorProvider<Yu
         return;
       }
       loaded = true;
-      void this.loadSide(webviewPanel, document.uri, 'left');
+      this.readyPanels.add(key);
+      void (async () => {
+        await this.loadSide(webviewPanel, document.uri, 'left');
+        await this.loadPendingRight(key, webviewPanel);
+      })();
     };
 
     webviewPanel.webview.onDidReceiveMessage((msg: WebviewToHostMessage) => {
@@ -82,6 +92,32 @@ export class YuvEditorProvider implements vscode.CustomReadonlyEditorProvider<Yu
       }
     }
     return undefined;
+  }
+
+  /** Open `left` in a YUV editor and load `right` into its compare pane once the webview is ready. */
+  async openCompare(left: vscode.Uri, right: vscode.Uri): Promise<void> {
+    const key = left.toString();
+    this.pendingRight.set(key, right);
+    await vscode.commands.executeCommand('vscode.openWith', left, VIEW_TYPE);
+
+    const panel = this.panels.get(key);
+    if (!panel) {
+      this.pendingRight.delete(key);
+      void vscode.window.showWarningMessage('Could not open a YUV editor for the selected file.');
+      return;
+    }
+    if (this.readyPanels.has(key)) {
+      await this.loadPendingRight(key, panel);
+    }
+  }
+
+  private async loadPendingRight(key: string, panel: vscode.WebviewPanel): Promise<void> {
+    const right = this.pendingRight.get(key);
+    if (!right) {
+      return;
+    }
+    this.pendingRight.delete(key);
+    await this.loadSide(panel, right, 'right');
   }
 
   async loadSide(
@@ -206,7 +242,19 @@ export class YuvEditorProvider implements vscode.CustomReadonlyEditorProvider<Yu
       outline: 1px solid var(--vscode-focusBorder, #007fd4);
     }
     .toolbar .grow { flex: 1; }
-    .warn { color: var(--warn); padding: 4px 8px; font-size: 11px; }
+    .warn {
+      position: absolute; top: 8px; left: 8px; right: 8px;
+      z-index: 5;
+      padding: 6px 10px;
+      background: var(--vscode-editorWidget-background, #252526);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--warn);
+      border-radius: 2px;
+      color: var(--fg);
+      font-size: 11px;
+      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
     .suggestions {
       display: flex; flex-wrap: wrap; gap: 4px;
       padding: 0 8px 6px;

@@ -31,6 +31,47 @@ export function activate(context: vscode.ExtensionContext): void {
   );
 
   context.subscriptions.push(
+    vscode.commands.registerCommand(
+      'yuvViewer.compareFiles',
+      async (uri?: vscode.Uri, selected?: vscode.Uri[]) => {
+        // The clicked file becomes the left image; the other selection is the right one.
+        const unique = new Map<string, vscode.Uri>();
+        for (const candidate of [uri, ...(selected ?? [])]) {
+          if (candidate) {
+            unique.set(candidate.toString(), candidate);
+          }
+        }
+        const files = [...unique.values()];
+        if (files.length > 2) {
+          void vscode.window.showWarningMessage('Select exactly two YUV files to compare.');
+          return;
+        }
+        const left = files[0];
+        if (!left) {
+          void vscode.window.showWarningMessage('Select two YUV files to compare.');
+          return;
+        }
+        let right: vscode.Uri | undefined = files[1];
+        if (!right) {
+          right = (
+            await vscode.window.showOpenDialog({
+              canSelectMany: false,
+              filters: {
+                YUV: ['yuv', 'nv12', 'nv21', 'yv12', 'i420', 'p010'],
+              },
+              openLabel: 'Compare',
+            })
+          )?.[0];
+          if (!right) {
+            return;
+          }
+        }
+        await provider.openCompare(left, right);
+      }
+    )
+  );
+
+  context.subscriptions.push(
     vscode.commands.registerCommand('yuvViewer.compareWith', async () => {
       const panel = provider.getActivePanel();
       if (!panel) {

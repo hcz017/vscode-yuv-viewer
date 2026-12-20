@@ -13,9 +13,11 @@ export interface PaneControls {
   syncZoom: HTMLInputElement;
   syncZoomLabel: HTMLLabelElement;
   warn: HTMLElement;
+  warnTimer?: number;
   suggestions: HTMLElement;
   fitBtn: HTMLButtonElement;
   pctBtn: HTMLButtonElement;
+  compareBtn: HTMLButtonElement;
 }
 
 export function createToolbar(container: HTMLElement): {
@@ -81,6 +83,13 @@ export function createPane(side: 'left' | 'right'): {
   pctBtn.className = 'secondary';
   pctBtn.textContent = '100%';
 
+  const compareBtn = document.createElement('button');
+  compareBtn.className = 'secondary';
+  compareBtn.textContent = 'Compare';
+  compareBtn.title = 'Compare with another YUV file';
+  compareBtn.style.display = side === 'left' ? '' : 'none';
+  compareBtn.disabled = true;
+
   controlsRoot.append(
     labelWrap('Fmt', format),
     labelWrap('W', width),
@@ -90,7 +99,8 @@ export function createPane(side: 'left' | 'right'): {
     labelWrap('Matrix', matrix),
     syncZoomLabel,
     fitBtn,
-    pctBtn
+    pctBtn,
+    compareBtn
   );
 
   const warn = el('div', 'warn');
@@ -101,14 +111,14 @@ export function createPane(side: 'left' | 'right'): {
   const canvasWrap = el('div', 'canvas-wrap');
   const canvas = document.createElement('canvas');
   canvas.className = 'view';
-  canvasWrap.appendChild(canvas);
+  canvasWrap.append(canvas, warn);
 
   const probe = el('div', 'probe');
   probe.textContent = 'Move cursor to inspect pixels';
 
   // fileLabel kept for API/state but not shown in the UI
   fileLabel.style.display = 'none';
-  pane.append(controlsRoot, warn, suggestions, canvasWrap, probe);
+  pane.append(controlsRoot, suggestions, canvasWrap, probe);
 
   const controls: PaneControls = {
     root: controlsRoot,
@@ -125,6 +135,7 @@ export function createPane(side: 'left' | 'right'): {
     suggestions,
     fitBtn,
     pctBtn,
+    compareBtn,
   };
 
   return { pane, controls, canvasWrap, canvas, probe };
@@ -173,10 +184,21 @@ export function writeParamsToControls(
   renderSizeSuggestions(c, suggestionList, onPickSuggestion);
 }
 
+/** Notifications overlay the canvas and hide themselves so they never steady-state shift layout. */
+const WARN_VISIBLE_MS = 5000;
+
 export function setWarn(c: PaneControls, message?: string): void {
+  if (c.warnTimer !== undefined) {
+    window.clearTimeout(c.warnTimer);
+    c.warnTimer = undefined;
+  }
   if (message) {
     c.warn.style.display = 'block';
     c.warn.textContent = message;
+    c.warnTimer = window.setTimeout(() => {
+      c.warnTimer = undefined;
+      c.warn.style.display = 'none';
+    }, WARN_VISIBLE_MS);
   } else {
     c.warn.style.display = 'none';
     c.warn.textContent = '';
