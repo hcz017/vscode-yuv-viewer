@@ -18,6 +18,28 @@ View raw YUV frames inside VS Code / Cursor. Works with local files and Remote S
 - Side-by-side compare with synced pan/zoom (optional per-side zoom unlock)
 - Pixel probe: YUV + BGR (+ ΔBGR in compare mode)
 
+## Screenshots
+
+![Single frame inspection](docs/images/01-viewer.jpg)
+
+Single frame inspection: sampling format, width/height, stride, color matrix, and the pixel probe.
+
+![Side-by-side compare](docs/images/02-compare.jpg)
+
+Side-by-side compare with synced pan/zoom, Hold A/B, and ΔBGR in the probe. Each pane keeps its own format and stride.
+
+![Hold A/B](docs/images/03-hold-ab.gif)
+
+Press and hold **Hold A/B** to show the right image in the left pane; release to restore the original view.
+
+![Compare from the Explorer](docs/images/04-explorer-menu.png)
+
+Select two YUV files in the Explorer and choose **YUV: Compare Selected Files**.
+
+![Size suggestions](docs/images/06-size-hint.jpg)
+
+When the parameters do not match the file size, candidate layouts are offered and warnings float above the canvas.
+
 ## Install
 
 Requires VS Code 1.85 or newer. Cursor and other VS Code based editors work too.
@@ -42,15 +64,9 @@ Filename examples:
 
 ## Compare
 
-With a YUV editor focused, start a comparison from any of:
+Select exactly two YUV files in the Explorer, right-click, and choose **YUV: Compare Selected Files**. The clicked file becomes the left image and the other one the right. If only one file is selected, the command asks for the second file.
 
-- the **compare icon** in the editor title bar (top right)
-- the **Compare** button in the left pane toolbar
-- **YUV: Compare With...** in the Command Palette
-
-Then pick a second file; it opens in the right pane.
-
-You can also select exactly two YUV files in the Explorer, right-click, and choose **YUV: Compare Selected Files**. The clicked file becomes the left image and the other one the right. If only one file is selected, the command asks for the second file.
+With a YUV editor focused, **YUV: Compare With...** from the Command Palette picks the second file and opens it in the right pane.
 
 ## Develop
 

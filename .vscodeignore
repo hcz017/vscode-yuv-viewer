@@ -22,5 +22,6 @@ docs/**
 !README.zh-CN.md
 !CHANGELOG.md
 format_test/**
+.screenshots/**
 scripts/**
 samples/**
